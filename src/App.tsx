@@ -308,7 +308,7 @@ export default function App() {
               alt=""
               className="size-10 justify-self-center rounded-lg object-contain shrink-0 sm:size-11"
             />
-            <div className="min-w-0 text-center leading-tight sm:text-left">
+            <div className="min-w-0 text-left leading-tight">
               <span className="block font-serif text-sm font-bold text-brand-950 sm:text-base">
                 {LAB_INFO.name}
               </span>
@@ -362,8 +362,8 @@ export default function App() {
       {/* HERO + ABOUT */}
       <div className="flex flex-col lg:min-h-[calc(100svh-var(--site-header-height))]">
       {/* HERO */}
-      <section id="home" className="relative flex-1 flex items-center py-8 sm:py-12 max-sm:min-h-[calc(100svh-var(--site-header-height))] border-b border-slate-100 bg-linear-to-b from-white to-brand-50 overflow-hidden">
-        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 items-center">
+      <section id="home" className="relative flex-1 flex items-stretch sm:items-center py-8 sm:py-12 max-sm:min-h-[calc(100svh-var(--site-header-height))] border-b border-slate-100 bg-white overflow-hidden">
+        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 sm:gap-12 items-center max-sm:content-between">
           <div className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6">
             {computingLogoFailed ? (
               <span className="block text-sm font-semibold text-brand-800">{LAB_INFO.department}</span>
