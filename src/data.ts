@@ -29,7 +29,8 @@ export const MEMBERS: Member[] = [
     id: "fu-guoji",
     name: "Fu Guoji",
     role: "phd",
-    title: "PhD Student"
+    title: "PhD Student",
+    email: "guoji.fu@u.nus.edu"
   },
   {
     id: "kang-liwei",
@@ -57,7 +58,8 @@ export const MEMBERS: Member[] = [
     id: "ma-jianfei",
     name: "Ma Jianfei",
     role: "phd",
-    title: "PhD Student"
+    title: "PhD Student",
+    email: "feeneymagi@gmail.com"
   },
   {
     id: "meng-ziqiao",
@@ -69,19 +71,22 @@ export const MEMBERS: Member[] = [
     id: "nguyen-hien-tuan-duy",
     name: "Nguyen Hien Tuan Duy",
     role: "phd",
-    title: "PhD Student"
+    title: "PhD Student",
+    email: "duynht@u.nus.edu"
   },
   {
     id: "qi-penghui",
     name: "Qi Penghui",
     role: "phd",
-    title: "PhD Student"
+    title: "PhD Student",
+    email: "qiph@sea.com"
   },
   {
     id: "tan-chee-heng",
     name: "Tan Chee Heng",
     role: "phd",
-    title: "PhD Student"
+    title: "PhD Student",
+    email: "e0764286@u.nus.edu"
   },
   {
     id: "dixant-mittal",
