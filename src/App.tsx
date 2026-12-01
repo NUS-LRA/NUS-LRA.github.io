@@ -290,7 +290,7 @@ export default function App() {
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false);
         }}
-        className={`sticky top-0 z-30 h-[var(--site-header-height)] shrink-0 border-b bg-slate-50 transition-colors duration-300 ${
+        className={`sticky top-0 z-30 h-[var(--site-header-height)] shrink-0 border-b bg-white transition-colors duration-300 ${
           isScrolled
             ? 'border-slate-200 shadow-sm'
             : 'border-transparent'
@@ -362,7 +362,7 @@ export default function App() {
       {/* HERO + ABOUT */}
       <div className="flex flex-col lg:min-h-[calc(100svh-var(--site-header-height))]">
       {/* HERO */}
-      <section id="home" className="relative flex-1 flex items-center py-8 sm:py-12 border-b border-slate-100 bg-slate-50 overflow-hidden">
+      <section id="home" className="relative flex-1 flex items-center py-8 sm:py-12 border-b border-slate-100 bg-white overflow-hidden">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 items-center">
           <div className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6">
             {computingLogoFailed ? (
