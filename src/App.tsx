@@ -6,7 +6,9 @@ import {
   Building2,
   GraduationCap,
   BookOpen,
-  Users
+  Users,
+  Menu,
+  X
 } from 'lucide-react';
 import { LAB_INFO, MEMBERS } from './data.ts';
 import { RESEARCH } from './research/index.ts';
@@ -209,7 +211,9 @@ function getResearchLinkLogo(url: string) {
 
 export default function App() {
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [activeTab, setActiveTab] = useState<(typeof NAV_LINKS)[number]['id']>('home');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [teamRoleFilter, setTeamRoleFilter] = useState<'all' | 'faculty' | 'phd' | 'ra' | 'alumni'>('all');
   const [isScrolled, setIsScrolled] = useState(false);
   const [computingLogoFailed, setComputingLogoFailed] = useState(false);
@@ -277,22 +281,36 @@ export default function App() {
       {/* HEADER */}
       <header
         ref={headerRef}
-        className={`sticky top-0 z-30 h-[var(--site-header-height)] shrink-0 transition-colors duration-300 border-b ${
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && isMenuOpen) {
+            setIsMenuOpen(false);
+            menuButtonRef.current?.focus();
+          }
+        }}
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false);
+        }}
+        className={`sticky top-0 z-30 h-[var(--site-header-height)] shrink-0 border-b bg-white transition-colors duration-300 ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-sm border-slate-200'
-            : 'bg-white/80 backdrop-blur-sm border-slate-100'
+            ? 'border-slate-200 shadow-sm'
+            : 'border-transparent'
         }`}
       >
         <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center gap-3">
-          <a href="#home" aria-label={LAB_INFO.name} className="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-lg">
+          <a
+            href="#home"
+            aria-label={LAB_INFO.name}
+            onClick={() => setIsMenuOpen(false)}
+            className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg sm:gap-3"
+          >
             <img
               src={LOGO_URL}
               alt=""
               className="size-10 rounded-lg object-contain shrink-0 sm:size-11"
             />
-            <div className="hidden sm:block leading-tight">
-              <span className="font-serif font-bold text-base text-brand-950 block">
-                Learning and Reasoning Agent Group
+            <div className="min-w-0 leading-tight">
+              <span className="block font-serif text-sm font-bold text-brand-950 sm:text-base">
+                {LAB_INFO.name}
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500 block">
                 National University of Singapore
@@ -300,11 +318,28 @@ export default function App() {
             </div>
           </a>
 
-          <nav aria-label="Main navigation" className="ml-auto flex items-center gap-1 sm:gap-3 text-sm font-medium">
+          <button
+            ref={menuButtonRef}
+            type="button"
+            aria-label="Toggle navigation"
+            aria-expanded={isMenuOpen}
+            aria-controls="main-navigation"
+            onClick={() => setIsMenuOpen((open) => !open)}
+            className="ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-brand-800 hover:bg-brand-50 sm:hidden"
+          >
+            {isMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
+          </button>
+
+          <nav
+            id="main-navigation"
+            aria-label="Main navigation"
+            className={`${isMenuOpen ? 'flex' : 'hidden'} absolute inset-x-4 top-full mt-2 flex-col gap-1 rounded-xl border border-slate-200 bg-white p-2 text-sm font-medium shadow-lg sm:static sm:mt-0 sm:ml-auto sm:flex sm:flex-row sm:items-center sm:gap-3 sm:border-0 sm:p-0 sm:shadow-none`}
+          >
             {NAV_LINKS.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
+                onClick={() => setIsMenuOpen(false)}
                 aria-current={activeTab === link.id ? 'location' : undefined}
                 className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 sm:px-3 transition-colors hover:text-brand-700 ${
                   activeTab === link.id ? 'bg-brand-50 text-brand-800' : 'text-slate-600'
@@ -324,10 +359,10 @@ export default function App() {
         </div>
       </header>
 
-      {/* HERO + ABOUT — together fill the first viewport */}
+      {/* HERO + ABOUT */}
       <div className="flex flex-col lg:min-h-[calc(100svh-var(--site-header-height))]">
       {/* HERO */}
-      <section id="home" className="relative flex-1 flex items-center py-8 sm:py-12 border-b border-slate-100 bg-gradient-to-b from-brand-50/40 to-white overflow-hidden">
+      <section id="home" className="relative flex-1 flex items-center py-8 sm:py-12 max-sm:min-h-[calc(100svh-var(--site-header-height))] border-b border-slate-100 bg-linear-to-b from-white via-brand-50 to-white overflow-hidden">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 items-center">
           <div className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6">
             {computingLogoFailed ? (
