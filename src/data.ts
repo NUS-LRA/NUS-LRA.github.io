@@ -26,6 +26,12 @@ export const MEMBERS: Member[] = [
     researchInterests: ["Machine Learning", "Planning Under Uncertainty"]
   },
   {
+    id: "fu-guoji",
+    name: "Fu Guoji",
+    role: "phd",
+    title: "PhD Student"
+  },
+  {
     id: "kang-liwei",
     name: "Kang Liwei",
     role: "phd",
@@ -78,20 +84,8 @@ export const MEMBERS: Member[] = [
     title: "PhD Student"
   },
   {
-    id: "fu-guoji",
-    name: "Fu Guoji",
-    role: "phd",
-    title: "PhD Student"
-  },
-  {
     id: "dixant-mittal",
     name: "Dixant Mittal",
-    role: "alumni",
-    title: "Alumni"
-  },
-  {
-    id: "goh-yong-liang",
-    name: "Goh Yong Liang",
     role: "alumni",
     title: "Alumni"
   },
@@ -102,8 +96,8 @@ export const MEMBERS: Member[] = [
     title: "Alumni"
   },
   {
-    id: "zhao-zirui",
-    name: "Zhao Zirui",
+    id: "goh-yong-liang",
+    name: "Goh Yong Liang",
     role: "alumni",
     title: "Alumni"
   },
@@ -116,6 +110,12 @@ export const MEMBERS: Member[] = [
   {
     id: "mohammed-haroon-dupty",
     name: "Mohammed Haroon Dupty",
+    role: "alumni",
+    title: "Alumni"
+  },
+  {
+    id: "zhao-zirui",
+    name: "Zhao Zirui",
     role: "alumni",
     title: "Alumni"
   }

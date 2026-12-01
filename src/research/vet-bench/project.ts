@@ -5,7 +5,7 @@ export default {
   title: "Can Vision-Language Models Solve the Shell Game?",
   abstract: "The Visual Entity Tracking Benchmark (VET-Bench) is a synthetic diagnostic benchmark that simulates the classic shell game using visually indistinguishable objects, isolating an agent's ability to track object identity through occlusion and motion. State-of-the-art vision-language models perform at close to random chance on this task, revealing a fundamental gap in visual reasoning. Our proposed Molmo2-SGCoT, which couples structured grounding with chain-of-thought reasoning, achieves over 90% accuracy.",
   date: "2026-03-09",
-  venue: "Preprint",
+  venue: "EMNLP 2026",
   media: { video },
   tags: ["Vision-Language Models", "Visual Reasoning", "Benchmark"],
   links: [
