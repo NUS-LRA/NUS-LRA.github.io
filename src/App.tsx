@@ -1,23 +1,51 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
-  ExternalLink,
   Mail,
   Globe,
   ArrowRight,
-  MapPin,
-  Phone,
-  Printer,
   Building2,
-  Send,
-  CheckCircle2,
   GraduationCap,
   BookOpen,
   Users
 } from 'lucide-react';
-import { LAB_INFO, MEMBERS, RESEARCH } from './data.ts';
-import { Member, Research, ContactInquiry } from './types.ts';
+import { LAB_INFO, MEMBERS } from './data.ts';
+import { RESEARCH } from './research/index.ts';
+import { Member, Research } from './types.ts';
+
+/* Contact section is temporarily hidden.
+import type { FormEvent } from 'react';
+import { MapPin, Phone, Printer, Send, CheckCircle2 } from 'lucide-react';
+import type { ContactInquiry } from './types.ts';
+*/
 
 const LOGO_URL = `${import.meta.env.BASE_URL}logo.webp`;
+const NUS_COMPUTING_LOGO_URL = 'https://www.comp.nus.edu.sg/wp-content/uploads/2023/09/nus-computing-logo-1.png';
+const GITHUB_LOGO_URL = `${import.meta.env.BASE_URL}research/logos/github.svg`;
+const NAV_LINKS = [
+  { id: 'home', label: 'Home', href: '#home' },
+  { id: 'research', label: 'Research', href: '#research' },
+  { id: 'people', label: 'People', href: '#people' },
+  // { id: 'contact', label: 'Contact', href: '#contact' }
+] as const;
+const RESEARCH_TITLE_LIMIT = 80;
+const RESEARCH_ABSTRACT_LIMIT = 240;
+const RESEARCH_LINK_LOGOS = new Map([
+  ['arxiv.org', 'research/logos/arxiv.svg'],
+  ['github.com', 'research/logos/github.svg'],
+  ['huggingface.co', 'research/logos/hugging-face.svg']
+]);
+const RESEARCH_DATE_FORMAT = new Intl.DateTimeFormat('en-SG', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+
+function truncateText(text: string, limit: number) {
+  const characters = Array.from(text);
+  if (characters.length <= limit) return text;
+  return characters.slice(0, limit - 3).join('').trimEnd() + '...';
+}
 
 // Deterministic soft background colour for initials avatars
 const AVATAR_PALETTE = [
@@ -42,13 +70,16 @@ function getInitials(name: string) {
 }
 
 function Avatar({ member, size = 'md' }: { member: Member; size?: 'md' | 'lg' }) {
-  const dims = size === 'lg' ? 'h-20 w-20 text-xl' : 'h-16 w-16 text-lg';
+  const [failedAvatar, setFailedAvatar] = useState<string>();
+  const { avatar } = member;
+  const dims = size === 'lg' ? 'size-20 text-xl' : 'size-12 text-base sm:size-16 sm:text-lg';
   const palette = AVATAR_PALETTE[member.id.length % AVATAR_PALETTE.length];
-  if (member.avatar) {
+  if (avatar && avatar !== failedAvatar) {
     return (
       <img
-        src={member.avatar}
+        src={resolveMedia(avatar)}
         alt={member.name}
+        onError={() => setFailedAvatar(avatar)}
         className={`${dims} rounded-2xl object-cover border border-slate-200 shrink-0`}
       />
     );
@@ -64,12 +95,14 @@ function Avatar({ member, size = 'md' }: { member: Member; size?: 'md' | 'lg' })
 }
 
 function MemberCard({ member }: { member: Member }) {
+  const contactLinkClass = 'inline-flex size-11 items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-brand-700 sm:size-8';
+
   return (
-    <div className="bg-slate-50/60 border border-slate-200 rounded-2xl p-6 flex flex-col hover:border-brand-300 hover:bg-white transition-all duration-300">
-      <div className="flex gap-4 items-center">
+    <div className="bg-slate-50/60 border border-slate-200 rounded-2xl p-4 sm:p-6 flex flex-col hover:border-brand-300 hover:bg-white transition-all duration-300">
+      <div className="flex gap-3 sm:gap-4 items-center">
         <Avatar member={member} />
         <div className="min-w-0">
-          <h3 className="font-serif text-lg font-bold text-brand-950 leading-tight truncate">
+          <h3 className="font-serif text-lg font-bold text-brand-950 leading-tight break-words">
             {member.name}
           </h3>
           <p className="text-xs font-mono text-brand-700 font-semibold mt-1">
@@ -96,12 +129,13 @@ function MemberCard({ member }: { member: Member }) {
       )}
       */}
 
-      {(member.email || member.website) && (
-        <div className="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
+      {(member.email || member.website || member.github) && (
+        <div className="mt-3 pt-2 sm:mt-5 sm:pt-4 border-t border-slate-100 flex flex-wrap items-center gap-1 sm:gap-2">
           {member.email && (
             <a
               href={`mailto:${member.email}`}
-              className="p-1.5 text-slate-400 hover:text-brand-700 rounded-lg hover:bg-slate-100 transition-colors"
+              className={contactLinkClass}
+              aria-label={`Email ${member.name}`}
               title={`Email ${member.name}`}
             >
               <Mail className="h-4 w-4" />
@@ -112,10 +146,23 @@ function MemberCard({ member }: { member: Member }) {
               href={member.website}
               target="_blank"
               rel="noreferrer"
-              className="p-1.5 text-slate-400 hover:text-brand-700 rounded-lg hover:bg-slate-100 transition-colors"
+              className={contactLinkClass}
+              aria-label={`${member.name}'s homepage`}
               title={`${member.name}'s homepage`}
             >
               <Globe className="h-4 w-4" />
+            </a>
+          )}
+          {member.github && (
+            <a
+              href={`https://github.com/${member.github}`}
+              target="_blank"
+              rel="noreferrer"
+              className={contactLinkClass}
+              aria-label={`${member.name} on GitHub`}
+              title={`${member.name} on GitHub`}
+            >
+              <img src={GITHUB_LOGO_URL} alt="" className="h-4 w-4" />
             </a>
           )}
         </div>
@@ -132,14 +179,13 @@ function resolveMedia(src: string) {
   return `${import.meta.env.BASE_URL}${src.replace(/^\/+/, '')}`;
 }
 
-function ResearchMedia({ item }: { item: Research }) {
-  const src = resolveMedia(item.media);
-  if (item.mediaType === 'video') {
+function ResearchMedia({ media, title }: { media: NonNullable<Research['media']>; title: string }) {
+  if ('video' in media) {
     return (
       <video
         className="object-cover w-full h-full"
-        src={src}
-        poster={item.poster ? resolveMedia(item.poster) : undefined}
+        src={media.video}
+        poster={media.poster}
         autoPlay
         loop
         muted
@@ -149,18 +195,58 @@ function ResearchMedia({ item }: { item: Research }) {
   }
   return (
     <img
-      src={src}
-      alt={item.title}
+      src={media.image}
+      alt={title}
       className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105"
     />
   );
 }
 
+function getResearchLinkLogo(url: string) {
+  if (!URL.canParse(url)) return undefined;
+  return RESEARCH_LINK_LOGOS.get(new URL(url).hostname.replace(/^www\./, ''));
+}
+
 export default function App() {
-  const [activeTab, setActiveTab] = useState('home');
+  const headerRef = useRef<HTMLElement>(null);
+  const [activeTab, setActiveTab] = useState<(typeof NAV_LINKS)[number]['id']>('home');
   const [teamRoleFilter, setTeamRoleFilter] = useState<'all' | 'faculty' | 'phd' | 'ra' | 'alumni'>('all');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [computingLogoFailed, setComputingLogoFailed] = useState(false);
 
+  useEffect(() => {
+    const sections = [...NAV_LINKS].reverse().map(({ id }) => ({
+      id,
+      element: document.getElementById(id)
+    }));
+
+    const updateNavigation = () => {
+      const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
+      const atPageEnd = window.scrollY > 0 &&
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const activeSection = atPageEnd
+        ? sections[0]
+        : sections.find(({ element }) =>
+            element && element.getBoundingClientRect().top <= headerBottom + 2
+          );
+      setActiveTab(activeSection?.id ?? 'home');
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    updateNavigation();
+    window.addEventListener('scroll', updateNavigation, { passive: true });
+    window.addEventListener('resize', updateNavigation);
+    return () => {
+      window.removeEventListener('scroll', updateNavigation);
+      window.removeEventListener('resize', updateNavigation);
+    };
+  }, []);
+
+  const filteredMembers = MEMBERS.filter((member) =>
+    teamRoleFilter === 'all' ? true : member.role === teamRoleFilter
+  );
+
+  /*
   const [formState, setFormState] = useState<ContactInquiry>({
     name: '',
     email: '',
@@ -170,17 +256,7 @@ export default function App() {
   });
   const [formSuccessMessage, setFormSuccessMessage] = useState<string | null>(null);
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const filteredMembers = MEMBERS.filter((member) =>
-    teamRoleFilter === 'all' ? true : member.role === teamRoleFilter
-  );
-
-  const handleInquirySubmit = (e: React.FormEvent) => {
+  const handleInquirySubmit = (e: FormEvent) => {
     e.preventDefault();
     const { name, email, affiliation, subject, message } = formState;
     const bodyLines = [
@@ -194,32 +270,27 @@ export default function App() {
     window.location.href = mailto;
     setFormSuccessMessage('Opening your email application. If nothing happens, please email us directly at ' + LAB_INFO.email + '.');
   };
-
-  const navLinks = [
-    { id: 'home', label: 'Home', href: '#home' },
-    { id: 'research', label: 'Research', href: '#research' },
-    { id: 'people', label: 'People', href: '#people' },
-    // { id: 'contact', label: 'Contact', href: '#contact' }
-  ];
+  */
 
   return (
     <div className="min-h-screen bg-white font-sans text-slate-800 antialiased flex flex-col">
       {/* HEADER */}
       <header
-        className={`sticky top-0 z-30 transition-all duration-300 border-b ${
+        ref={headerRef}
+        className={`sticky top-0 z-30 h-[var(--site-header-height)] shrink-0 transition-colors duration-300 border-b ${
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-sm border-slate-200 py-3'
-            : 'bg-white/80 backdrop-blur-sm border-slate-100 py-4'
+            ? 'bg-white/95 backdrop-blur-md shadow-sm border-slate-200'
+            : 'bg-white/80 backdrop-blur-sm border-slate-100'
         }`}
       >
-        <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-          <a href="#home" className="flex items-center gap-3 group" onClick={() => setActiveTab('home')}>
+        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center gap-3">
+          <a href="#home" aria-label={LAB_INFO.name} className="inline-flex min-h-11 shrink-0 items-center gap-3 rounded-lg">
             <img
               src={LOGO_URL}
-              alt="Learning and Reasoning Agent Group"
-              className="h-11 w-11 rounded-lg object-contain shrink-0"
+              alt=""
+              className="size-10 rounded-lg object-contain shrink-0 sm:size-11"
             />
-            <div className="leading-tight">
+            <div className="hidden sm:block leading-tight">
               <span className="font-serif font-bold text-base text-brand-950 block">
                 Learning and Reasoning Agent Group
               </span>
@@ -229,14 +300,14 @@ export default function App() {
             </div>
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium">
-            {navLinks.map((link) => (
+          <nav aria-label="Main navigation" className="ml-auto flex items-center gap-1 sm:gap-3 text-sm font-medium">
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.id}
                 href={link.href}
-                onClick={() => setActiveTab(link.id)}
-                className={`transition-colors hover:text-brand-700 ${
-                  activeTab === link.id ? 'text-brand-700 font-semibold' : 'text-slate-600'
+                aria-current={activeTab === link.id ? 'location' : undefined}
+                className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 sm:px-3 transition-colors hover:text-brand-700 ${
+                  activeTab === link.id ? 'bg-brand-50 text-brand-800' : 'text-slate-600'
                 }`}
               >
                 {link.label}
@@ -244,48 +315,51 @@ export default function App() {
             ))}
           </nav>
 
-          <a
+          {/* <a
             href="#contact"
-            onClick={() => setActiveTab('contact')}
             className="hidden sm:inline-flex text-xs font-semibold uppercase tracking-wider text-brand-800 border border-brand-200 hover:bg-brand-50 transition-colors px-4 py-2 rounded-lg"
           >
             Contact
-          </a>
+          </a> */}
         </div>
       </header>
 
       {/* HERO + ABOUT — together fill the first viewport */}
-      <div className="flex flex-col min-h-[calc(100svh-4.75rem)]">
+      <div className="flex flex-col lg:min-h-[calc(100svh-var(--site-header-height))]">
       {/* HERO */}
-      <section id="home" className="relative flex-1 flex items-center py-12 border-b border-slate-100 bg-gradient-to-b from-brand-50/40 to-white overflow-hidden">
-        <div className="max-w-6xl mx-auto w-full px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-semibold text-brand-800">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent-500"></span>
-              School of Computing · NUS
-            </div>
+      <section id="home" className="relative flex-1 flex items-center py-8 sm:py-12 border-b border-slate-100 bg-gradient-to-b from-brand-50/40 to-white overflow-hidden">
+        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 items-center">
+          <div className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6">
+            {computingLogoFailed ? (
+              <span className="block text-sm font-semibold text-brand-800">{LAB_INFO.department}</span>
+            ) : (
+              <img
+                src={NUS_COMPUTING_LOGO_URL}
+                alt="NUS School of Computing"
+                className="h-20 w-full max-w-56 object-contain object-left sm:h-24 sm:max-w-64"
+                onError={() => setComputingLogoFailed(true)}
+              />
+            )}
 
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-brand-950 leading-[1.12]">
-              Learning and Reasoning Agents
+            <h1 className="font-serif text-[clamp(2rem,8vw,2.75rem)] max-sm:text-balance sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-brand-950 leading-[1.12]">
+              {LAB_INFO.name}
             </h1>
 
-            <p className="text-lg text-slate-600 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
               {LAB_INFO.tagline}
             </p>
 
-            <div className="flex flex-wrap gap-3 pt-1">
+            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:flex sm:flex-wrap gap-2.5 sm:gap-3 pt-1">
               <a
                 href="#research"
-                onClick={() => setActiveTab('research')}
-                className="inline-flex items-center justify-center bg-brand-800 text-white font-medium text-sm px-6 py-3 rounded-lg hover:bg-brand-900 transition-colors shadow-sm"
+                className="inline-flex min-h-11 items-center justify-center bg-brand-800 text-white font-medium text-sm px-3 sm:px-6 py-3 rounded-lg hover:bg-brand-900 transition-colors shadow-sm"
               >
-                View Research
+                View Our Research
                 <ArrowRight className="ml-2 h-4 w-4" />
               </a>
               <a
                 href="#people"
-                onClick={() => setActiveTab('people')}
-                className="inline-flex items-center justify-center bg-white border border-slate-300 text-slate-700 font-medium text-sm px-6 py-3 rounded-lg hover:bg-slate-50 transition-colors"
+                className="inline-flex min-h-11 items-center justify-center bg-white border border-slate-300 text-slate-700 font-medium text-sm px-3 sm:px-6 py-3 rounded-lg hover:bg-slate-50 transition-colors"
               >
                 Meet the Team
               </a>
@@ -294,14 +368,14 @@ export default function App() {
 
           {/* Side card: research focus summary */}
           <div className="lg:col-span-5">
-            <div className="bg-white border border-slate-200 rounded-2xl p-7 shadow-sm">
-              <div className="flex items-center gap-2 border-b border-slate-100 pb-4">
+            <div className="bg-white border border-slate-200 rounded-2xl p-4 sm:p-7 shadow-sm">
+              <div className="flex items-center gap-2 border-b border-slate-100 pb-3 sm:pb-4">
                 <BookOpen className="h-4.5 w-4.5 text-brand-700" />
                 <span className="font-mono text-xs font-semibold text-slate-500 uppercase tracking-wider">
                   Research Areas
                 </span>
               </div>
-              <ul className="mt-5 space-y-4">
+              <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 sm:mt-5 sm:block sm:space-y-4">
                 {['Learning', 'Reasoning', 'Agents'].map((area) => (
                   <li key={area} className="flex items-start gap-3">
                     <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent-500 shrink-0"></span>
@@ -311,7 +385,7 @@ export default function App() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-6 pt-5 border-t border-slate-100 flex items-center gap-2 text-xs text-slate-500">
+              <div className="mt-6 pt-5 border-t border-slate-100 hidden sm:flex items-center gap-2 text-xs text-slate-500">
                 <GraduationCap className="h-4 w-4 text-brand-700" />
                 <span>{LAB_INFO.department}, {LAB_INFO.institution}</span>
               </div>
@@ -321,23 +395,20 @@ export default function App() {
       </section>
 
       {/* ABOUT */}
-      <section className="py-14 bg-white">
-        <div className="max-w-6xl mx-auto w-full px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          <div className="lg:col-span-8 space-y-5">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500 font-bold block">
-              About Our Group
-            </span>
-            <h2 className="font-serif text-3xl font-bold tracking-tight text-brand-950">
-              {LAB_INFO.name}
+      <section className="py-10 sm:py-14 bg-white">
+        <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-12 items-start">
+          <div className="lg:col-span-8 space-y-4 sm:space-y-5">
+            <h2 className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500 font-bold block">
+              About
             </h2>
-            <div className="h-1 w-16 bg-accent-500 rounded"></div>
             <p className="text-slate-600 leading-relaxed text-base">
-              {LAB_INFO.aboutText}
+              At the <strong className="font-bold text-brand-950">{LAB_INFO.name}</strong>{' '}
+              ({LAB_INFO.abbreviation}), {LAB_INFO.aboutText}
             </p>
           </div>
 
           <div className="lg:col-span-4 space-y-4">
-            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 space-y-4">
+            <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-6 space-y-4">
               <div className="flex items-start gap-3">
                 <Building2 className="h-5 w-5 text-brand-700 shrink-0 mt-0.5" />
                 <div className="text-sm">
@@ -352,15 +423,6 @@ export default function App() {
                   <p className="text-slate-500 mt-0.5">{LAB_INFO.pi}</p>
                 </div>
               </div>
-              <div className="flex items-start gap-3">
-                <Mail className="h-5 w-5 text-brand-700 shrink-0 mt-0.5" />
-                <div className="text-sm">
-                  <p className="font-semibold text-slate-800">Enquiries</p>
-                  <a href={`mailto:${LAB_INFO.email}`} className="text-brand-700 hover:underline mt-0.5 block break-all">
-                    {LAB_INFO.email}
-                  </a>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -368,59 +430,80 @@ export default function App() {
       </div>
 
       {/* RESEARCH */}
-      <section id="research" className="py-20 bg-slate-50/70 border-y border-slate-200/60">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="max-w-2xl mb-12">
+      <section id="research" className="py-12 sm:py-20 bg-slate-50/70 border-y border-slate-200/60">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-7 sm:mb-12">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500 font-bold block">
               Research
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-brand-950 mt-2">
               Highlighted Research
             </h2>
-            <p className="text-slate-600 mt-3 text-sm sm:text-base">
+            <p className="text-slate-600 mt-3 text-base">
               Selected publications from our research on learning and reasoning agents.
             </p>
           </div>
 
-          {/* Research grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
             {RESEARCH.map((item) => (
               <article
                 key={item.id}
-                className="group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm glow-card flex flex-col"
+                className="group min-w-0 bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm glow-card flex flex-col"
               >
-                <div className="aspect-video relative overflow-hidden bg-slate-100 border-b border-slate-100">
-                  <ResearchMedia item={item} />
-                </div>
-                <div className="p-6 flex flex-col flex-1">
-                  {item.venue && (
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-brand-700 font-semibold mb-1.5">
-                      {item.venue}
-                    </span>
-                  )}
-                  <h3 className="font-serif text-lg font-bold text-brand-950 leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 mt-3 leading-relaxed flex-1">
-                    {item.abstract}
-                  </p>
-                  <div className="flex flex-wrap gap-1.5 mt-4">
-                    {item.tags.map((tag, idx) => (
-                      <span key={idx} className="bg-slate-100 text-slate-600 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">
-                        {tag}
-                      </span>
-                    ))}
+                {item.media && (
+                  <div className="aspect-video relative overflow-hidden bg-slate-100 border-b border-slate-100">
+                    <ResearchMedia media={item.media} title={item.title} />
                   </div>
-                  {item.link && (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-brand-700 hover:text-brand-900 transition-colors w-fit"
-                    >
-                      Read more
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
+                )}
+                <div className="p-4 sm:p-6 flex flex-col flex-1">
+                  {(item.venue || item.date) && (
+                    <div className="mb-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-sm">
+                      {item.venue && (
+                        <span className="font-semibold text-brand-700">{item.venue}</span>
+                      )}
+                      {item.date && (
+                        <time dateTime={item.date} className="text-slate-600">
+                          {RESEARCH_DATE_FORMAT.format(new Date(item.date))}
+                        </time>
+                      )}
+                    </div>
+                  )}
+                  <h3 title={item.title} className="font-serif text-xl sm:text-lg font-bold text-brand-950 leading-snug break-words">
+                    {truncateText(item.title, RESEARCH_TITLE_LIMIT)}
+                  </h3>
+                  <p title={item.abstract} className="text-base sm:text-sm text-slate-600 mt-3 leading-relaxed flex-1 break-words">
+                    {truncateText(item.abstract, RESEARCH_ABSTRACT_LIMIT)}
+                  </p>
+                  {!!item.tags?.length && (
+                    <div className="flex flex-wrap gap-1.5 mt-4">
+                      {item.tags.map((tag, idx) => (
+                        <span key={idx} className="bg-slate-100 text-slate-600 font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {item.links && item.links.length > 0 && (
+                    <ul aria-label="Research resources" className="mt-5 flex flex-wrap gap-2">
+                      {item.links.map(({ label, url, logo = getResearchLinkLogo(url) }) => (
+                        <li key={url} className="min-w-0 max-w-full">
+                          <a
+                            href={url}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${label} for ${item.title}`}
+                            className="inline-flex min-h-11 sm:min-h-8 max-w-full items-center gap-1.5 rounded-md border border-slate-200 px-3 sm:px-2.5 py-1 text-sm font-semibold text-brand-700 transition-colors hover:border-brand-700 hover:text-brand-900"
+                          >
+                            {logo ? (
+                              <img src={resolveMedia(logo)} alt="" className="size-4 shrink-0 object-contain" />
+                            ) : (
+                              <Globe aria-hidden="true" className="size-4 shrink-0" />
+                            )}
+                            <span className="min-w-0 break-words">{label}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
                   )}
                 </div>
               </article>
@@ -430,37 +513,33 @@ export default function App() {
       </section>
 
       {/* PEOPLE */}
-      <section id="people" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="max-w-2xl mb-10">
+      <section id="people" className="py-12 sm:py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-6 sm:mb-10">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500 font-bold block">
               People
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-brand-950 mt-2">
               Our Team
             </h2>
-            <p className="text-slate-600 mt-3 text-sm sm:text-base">
+            <p className="text-slate-600 mt-3 text-base">
               Meet our current members and alumni.
             </p>
           </div>
 
           {/* Role tabs */}
-          <div className="flex flex-wrap gap-2 mb-10 border-b border-slate-100 pb-6">
-            {[
-              { id: 'all', label: 'All' },
-              { id: 'faculty', label: 'Faculty' },
-              { id: 'phd', label: 'PhD Students' },
-              { id: 'ra', label: 'Research Assistants' },
-              { id: 'alumni', label: 'Alumni' }
-            ].map((tab) => (
+          <div role="group" aria-label="Filter team members" className="flex flex-wrap gap-2 mb-7 sm:mb-10 border-b border-slate-100 pb-4 sm:pb-6">
+            {[{ id: 'all' as const, label: 'All' }, ...ROLE_SECTIONS].map((tab) => (
               <button
+                type="button"
                 id={`member-role-${tab.id}`}
                 key={tab.id}
-                onClick={() => setTeamRoleFilter(tab.id as any)}
-                className={`text-xs sm:text-sm font-medium px-4 py-2 rounded-lg transition-all ${
+                onClick={() => setTeamRoleFilter(tab.id)}
+                aria-pressed={teamRoleFilter === tab.id}
+                className={`min-h-11 sm:min-h-0 text-sm font-medium px-3 sm:px-4 py-2 rounded-lg transition-colors ${
                   teamRoleFilter === tab.id
                     ? 'bg-brand-800 text-white shadow-sm'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 sm:bg-transparent sm:hover:bg-slate-100 hover:text-slate-900'
                 }`}
               >
                 {tab.label}
@@ -470,16 +549,16 @@ export default function App() {
 
           {/* Members */}
           {teamRoleFilter === 'all' ? (
-            <div className="space-y-14">
+            <div className="space-y-8 sm:space-y-14">
               {ROLE_SECTIONS.map((section) => {
                 const sectionMembers = MEMBERS.filter((m) => m.role === section.id);
                 if (sectionMembers.length === 0) return null;
                 return (
                   <div key={section.id}>
-                    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-brand-700 font-bold mb-6 pb-2 border-b border-slate-200">
+                    <h3 className="font-mono text-xs uppercase tracking-[0.18em] text-brand-700 font-bold mb-4 sm:mb-6 pb-2 border-b border-slate-200">
                       {section.label}
                     </h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                       {sectionMembers.map((member) => (
                         <MemberCard key={member.id} member={member} />
                       ))}
@@ -489,7 +568,7 @@ export default function App() {
               })}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {filteredMembers.map((member) => (
                 <MemberCard key={member.id} member={member} />
               ))}
@@ -498,7 +577,7 @@ export default function App() {
         </div>
       </section>
 
-      {/* CONTACT */}
+      {/* CONTACT
       <section id="contact" className="py-20 bg-slate-50/70 border-t border-slate-200/60">
         <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5 space-y-6">
@@ -557,7 +636,6 @@ export default function App() {
             </div>
           </div>
 
-          {/* Enquiry form */}
           <div className="lg:col-span-7">
             <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
               <h3 className="font-serif text-xl font-bold text-brand-950 mb-1">Send an enquiry</h3>
@@ -649,11 +727,12 @@ export default function App() {
           </div>
         </div>
       </section>
+      */}
 
       {/* FOOTER */}
-      <footer className="bg-brand-950 text-white pt-14 pb-10 mt-auto">
-        <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10 border-b border-brand-900 pb-10">
-          <div className="space-y-3">
+      <footer className="bg-brand-950 text-white pt-9 sm:pt-14 pb-6 sm:pb-10 mt-auto">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-7 sm:gap-10 border-b border-brand-900 pb-7 sm:pb-10">
+          <div className="col-span-2 md:col-span-1 space-y-3">
             <div className="flex items-center gap-3">
               <img
                 src={LOGO_URL}
@@ -670,30 +749,30 @@ export default function App() {
           </div>
 
           <div>
-            <h4 className="font-mono text-[11px] font-bold text-brand-400 uppercase tracking-widest mb-4">Navigation</h4>
-            <ul className="text-xs text-brand-200 space-y-2.5">
-              {navLinks.map((link) => (
+            <h4 className="font-mono text-[11px] font-bold text-brand-400 uppercase tracking-widest mb-2 sm:mb-4">Navigation</h4>
+            <ul className="text-sm sm:text-xs text-brand-200 sm:space-y-2.5">
+              {NAV_LINKS.map((link) => (
                 <li key={link.id}>
-                  <a href={link.href} className="hover:text-white transition-colors">{link.label}</a>
+                  <a href={link.href} className="inline-flex min-h-11 items-center sm:min-h-0 hover:text-white transition-colors">{link.label}</a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div>
-            <h4 className="font-mono text-[11px] font-bold text-brand-400 uppercase tracking-widest mb-4">School of Computing, NUS</h4>
+          <div className="min-w-0">
+            <h4 className="font-mono text-[11px] font-bold text-brand-400 uppercase tracking-widest mb-2 sm:mb-4">School of Computing, NUS</h4>
             <p className="text-xs text-brand-200 leading-relaxed">
               13 Computing Drive<br />
               Singapore 117417<br />
               {LAB_INFO.office}
             </p>
-            <a href={`mailto:${LAB_INFO.email}`} className="text-xs text-brand-400 mt-2 block hover:text-white transition-colors">
+            <a href={`mailto:${LAB_INFO.email}`} className="text-xs text-brand-300 mt-2 block break-words hover:text-white transition-colors">
               {LAB_INFO.email}
             </a>
           </div>
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-brand-400 font-mono">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-[11px] text-brand-400 font-mono">
           <p>© {new Date().getFullYear()} Learning and Reasoning Agent Group, NUS.</p>
           <p>Department of Computer Science, School of Computing</p>
         </div>

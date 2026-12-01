@@ -27,16 +27,27 @@
 
 /* Custom transitions and scrollbar */
 html {
+  --site-header-height: 3.75rem;
   scroll-behavior: smooth;
-  /* Offset anchor jumps by exactly the header height (no extra gap) */
-  scroll-padding-top: 4.75rem;
+  scroll-padding-top: var(--site-header-height);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+@media (min-width: 40rem) {
+  html {
+    --site-header-height: 4.75rem;
+  }
 }
 
 body {
   background-color: #fafbfc;
   color: #1e293b;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+:where(a, button):focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 2px;
 }
 
 ::-webkit-scrollbar {
@@ -61,9 +72,17 @@ body {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.glow-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 34px -12px rgba(16, 40, 76, 0.22);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glow-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px -12px rgba(16, 40, 76, 0.22);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* Academic paper abstract fade */

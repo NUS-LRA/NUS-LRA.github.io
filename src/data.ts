@@ -1,4 +1,4 @@
-import { Member, Research } from './types.ts';
+import type { Member } from './types.ts';
 
 export const LAB_INFO = {
   name: "Learning and Reasoning Agent Group",
@@ -12,42 +12,8 @@ export const LAB_INFO = {
   fax: "+65 6779 4580",
   pi: "Prof. LEE Wee Sun",
   tagline: "We build agents that learn from experience and reason to make robust decisions.",
-  aboutText: "The Learning and Reasoning Agent Group (LRA) is part of the School of Computing at the National University of Singapore. Our research investigates how agents can learn from data and reason about the world in order to act effectively. We develop the foundations and algorithms that enable intelligent systems to learn, reason, and make robust decisions in complex environments."
+  aboutText: "we study how agents learn from data and reason about the world to act effectively. We develop the foundations and algorithms that enable intelligent systems to learn, reason, and make robust decisions in complex environments."
 };
-
-export const RESEARCH: Research[] = [
-  {
-    id: "vet-bench",
-    title: "Can Vision-Language Models Solve the Shell Game?",
-    abstract: "The Visual Entity Tracking Benchmark (VET-Bench) is a synthetic diagnostic benchmark that simulates the classic shell game using visually indistinguishable objects, isolating an agent's ability to track object identity through occlusion and motion. State-of-the-art vision-language models perform at close to random chance on this task, revealing a fundamental gap in visual reasoning. Our proposed Molmo2-SGCoT, which couples structured grounding with chain-of-thought reasoning, achieves over 90% accuracy.",
-    media: "research/cup_001.mp4",
-    mediaType: "video",
-    tags: ["Vision-Language Models", "Visual Reasoning", "Benchmark"],
-    venue: "Preprint",
-    link: "https://vetbench.github.io/",
-    featured: true
-  },
-  {
-    id: "paper-1",
-    title: "Paper 1",
-    abstract: "This is a placeholder for a research highlight. Replace the title, abstract, media, tags, and link with details of your paper. See public/research/README.md for how to add your own figure or video.",
-    media: "https://images.unsplash.com/photo-1516110833967-0b5716ca1387?auto=format&fit=crop&q=80&w=1000",
-    mediaType: "image",
-    tags: ["Placeholder"],
-    venue: "Preprint",
-    link: "#"
-  },
-  {
-    id: "paper-2",
-    title: "Paper 2",
-    abstract: "This is a placeholder for a research highlight. Replace the title, abstract, media, tags, and link with details of your paper. See public/research/README.md for how to add your own figure or video.",
-    media: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&q=80&w=1000",
-    mediaType: "image",
-    tags: ["Placeholder"],
-    venue: "Preprint",
-    link: "#"
-  },
-];
 
 export const MEMBERS: Member[] = [
   {
@@ -63,13 +29,17 @@ export const MEMBERS: Member[] = [
     id: "kang-liwei",
     name: "Kang Liwei",
     role: "phd",
-    title: "PhD Student"
+    title: "PhD Student",
+    email: "liwei.kang@u.nus.edu"
   },
   {
     id: "liu-tiedong",
     name: "Liu Tiedong",
     role: "phd",
-    title: "PhD Student"
+    title: "PhD Student",
+    avatar: "https://knmnyn.github.io/cs3244-2210/images/tiedong.jpg",
+    email: "tiedong.liu@u.nus.edu",
+    github: "liutiedong"
   },
   {
     id: "liu-wei",

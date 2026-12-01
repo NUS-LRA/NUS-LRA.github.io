@@ -13,18 +13,19 @@ export interface Member {
   now?: string;
 }
 
-export interface Research {
-  id: string;
+export interface ResearchProject {
   title: string;
   abstract: string;
-  media: string;
-  mediaType?: 'image' | 'video' | 'gif';
-  poster?: string;
-  tags: string[];
-  authors?: string[];
+  date: `${number}-${number}-${number}`;
   venue?: string;
-  link?: string;
-  featured?: boolean;
+  tags?: string[];
+  media?: { image: string } | { video: string; poster?: string };
+  links?: { label: string; url: `https://${string}`; logo?: string }[];
+}
+
+export interface Research extends Omit<ResearchProject, 'date'> {
+  id: string;
+  date?: ResearchProject['date'];
 }
 
 export interface ContactInquiry {
