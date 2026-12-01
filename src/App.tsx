@@ -296,19 +296,19 @@ export default function App() {
             : 'border-transparent'
         }`}
       >
-        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center gap-3">
+        <div className="max-w-6xl mx-auto h-full px-4 sm:px-6 flex items-center gap-2 sm:gap-3">
           <a
             href="#home"
             aria-label={LAB_INFO.name}
             onClick={() => setIsMenuOpen(false)}
-            className="inline-flex min-h-11 min-w-0 items-center gap-2 rounded-lg sm:gap-3"
+            className="grid min-h-11 min-w-0 flex-1 grid-cols-[2.75rem_minmax(0,1fr)] items-center gap-2 rounded-lg sm:inline-flex sm:flex-none sm:gap-3"
           >
             <img
               src={LOGO_URL}
               alt=""
-              className="size-10 rounded-lg object-contain shrink-0 sm:size-11"
+              className="size-10 justify-self-center rounded-lg object-contain shrink-0 sm:size-11"
             />
-            <div className="min-w-0 leading-tight">
+            <div className="min-w-0 text-center leading-tight sm:text-left">
               <span className="block font-serif text-sm font-bold text-brand-950 sm:text-base">
                 {LAB_INFO.name}
               </span>
@@ -325,7 +325,7 @@ export default function App() {
             aria-expanded={isMenuOpen}
             aria-controls="main-navigation"
             onClick={() => setIsMenuOpen((open) => !open)}
-            className="ml-auto inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-brand-800 hover:bg-brand-50 sm:hidden"
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-brand-800 hover:bg-brand-50 sm:hidden"
           >
             {isMenuOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
@@ -362,7 +362,7 @@ export default function App() {
       {/* HERO + ABOUT */}
       <div className="flex flex-col lg:min-h-[calc(100svh-var(--site-header-height))]">
       {/* HERO */}
-      <section id="home" className="relative flex-1 flex items-center py-8 sm:py-12 max-sm:min-h-[calc(100svh-var(--site-header-height))] border-b border-slate-100 bg-linear-to-b from-white via-brand-50 to-white overflow-hidden">
+      <section id="home" className="relative flex-1 flex items-center py-8 sm:py-12 max-sm:min-h-[calc(100svh-var(--site-header-height))] border-b border-slate-100 bg-linear-to-b from-white to-brand-50 overflow-hidden">
         <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-12 items-center">
           <div className="min-w-0 lg:col-span-7 space-y-5 sm:space-y-6">
             {computingLogoFailed ? (
@@ -371,7 +371,7 @@ export default function App() {
               <img
                 src={NUS_COMPUTING_LOGO_URL}
                 alt="NUS School of Computing"
-                className="h-20 w-full max-w-56 object-contain object-left sm:h-24 sm:max-w-64"
+                className="h-14 w-full max-w-40 object-contain object-left sm:h-24 sm:max-w-64"
                 onError={() => setComputingLogoFailed(true)}
               />
             )}
