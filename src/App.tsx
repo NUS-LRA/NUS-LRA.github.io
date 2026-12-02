@@ -131,7 +131,7 @@ function MemberCard({ member }: { member: Member }) {
       )}
 
       {(member.email || member.website || member.github) && (
-        <div className="mt-3 pt-2 sm:mt-5 sm:pt-4 border-t border-slate-100 flex flex-wrap items-center gap-1 sm:gap-2">
+	<div className="mt-3 pt-1 sm:mt-5 sm:pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1 sm:gap-2">
           {member.email && (
             <a
               href={`mailto:${member.email}`}
