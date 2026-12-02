@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nus-lra.github.io/sitemap.xml

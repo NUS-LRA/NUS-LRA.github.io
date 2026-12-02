@@ -21,7 +21,7 @@ import type { ContactInquiry } from './types.ts';
 */
 
 const LOGO_URL = `${import.meta.env.BASE_URL}logo.webp`;
-const NUS_COMPUTING_LOGO_URL = 'https://www.comp.nus.edu.sg/wp-content/uploads/2023/09/nus-computing-logo-1.png';
+const NUS_COMPUTING_LOGO_URL = `${import.meta.env.BASE_URL}branding/nus-computing-logo.png`;
 const GITHUB_LOGO_URL = `${import.meta.env.BASE_URL}research/logos/github.svg`;
 const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
@@ -36,8 +36,9 @@ const RESEARCH_LINK_LOGOS = new Map([
   ['github.com', 'research/logos/github.svg'],
   ['huggingface.co', 'research/logos/hugging-face.svg']
 ]);
-const RESEARCH_DATE_FORMAT = new Intl.DateTimeFormat('en-SG', {
-  day: 'numeric',
+// More than this many projects switches the grid to three columns on wide screens.
+const RESEARCH_TWO_COLUMN_MAX = 9;
+const RESEARCH_DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   year: 'numeric',
   timeZone: 'UTC'
@@ -82,6 +83,8 @@ function Avatar({ member, size = 'md' }: { member: Member; size?: 'md' | 'lg' })
       <img
         src={resolveMedia(avatar)}
         alt={member.name}
+        loading="lazy"
+        decoding="async"
         onError={() => setFailedAvatar(avatar)}
         className={`${dims} rounded-2xl object-cover border border-slate-200 shrink-0`}
       />
@@ -186,6 +189,7 @@ function ResearchMedia({ media, title }: { media: NonNullable<Research['media']>
       <video
         className="object-cover w-full h-full"
         src={media.video}
+        aria-label={title}
         poster={media.poster}
         autoPlay
         loop
@@ -198,6 +202,8 @@ function ResearchMedia({ media, title }: { media: NonNullable<Research['media']>
     <img
       src={media.image}
       alt={title}
+      loading="lazy"
+      decoding="async"
       className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105"
     />
   );
@@ -478,7 +484,9 @@ export default function App() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+          <div className={`grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 ${
+            RESEARCH.length > RESEARCH_TWO_COLUMN_MAX ? 'lg:grid-cols-3' : ''
+          }`}>
             {RESEARCH.map((item) => (
               <article
                 key={item.id}
@@ -807,7 +815,7 @@ export default function App() {
         </div>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-5 sm:pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 text-[11px] text-brand-400 font-mono">
-          <p>© {new Date().getFullYear()} Learning and Reasoning Agent Group, NUS.</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Learning and Reasoning Agent Group, NUS.</p>
           <p>Department of Computer Science, School of Computing</p>
         </div>
       </footer>

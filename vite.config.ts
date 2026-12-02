@@ -2,10 +2,11 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-// Relative base so the site works whether it is served from a user/org
-// root page (https://user.github.io/) or a project page
-// (https://user.github.io/repo/).
+// The site is the organization's root GitHub Pages site
+// (https://nus-lra.github.io/), so assets are served from "/". An absolute
+// base also keeps the pre-rendered HTML (scripts/prerender.mjs) identical to
+// what the browser renders when it hydrates.
 export default defineConfig({
-  base: './',
+  base: '/',
   plugins: [react(), tailwindcss()],
 });

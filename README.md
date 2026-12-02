@@ -39,7 +39,9 @@ and Hugging Face logos automatically. For another service, you can set
 
 Run `npm run dev` to preview your card in **Highlighted Research**, then run
 `npm run build` before committing. The site discovers each `project.ts`
-automatically and lists projects newest first. Card titles and abstracts are
+automatically and lists projects newest first, showing the month and year
+of each `date`. With more than 9 projects the grid uses three columns on wide
+screens instead of two. Card titles and abstracts are
 shortened on display after 80 and 240 characters, respectively. Keep videos
 short and compressed because they play muted on the page.
 
@@ -62,5 +64,5 @@ Deployment is automated with GitHub Actions
    **GitHub Actions**.
 2. Push to the `main` branch. The workflow builds the site and publishes it.
 
-The Vite `base` is set to `./` (relative) so the site works whether it is
-served from a user/org root page or a project page.
+The Vite `base` is `/` because the site is served from the organization root
+(https://nus-lra.github.io/).
