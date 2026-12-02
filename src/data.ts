@@ -64,6 +64,7 @@ export const MEMBERS: Member[] = [
     email: "feeneymagi@gmail.com",
     website: "https://magifeeney.github.io",
     github: "MagiFeeney",
+    researchInterests: ['Reinforcement Learning', 'World Models', 'Intrinsic Motivation'],
   },
   {
     id: "meng-ziqiao",
