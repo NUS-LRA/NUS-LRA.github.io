@@ -1,7 +1,7 @@
 export interface Member {
   id: string;
   name: string;
-  role: 'faculty' | 'phd' | 'ra' | 'alumni';
+  role: 'faculty' | 'phd' | 'postdoc' | 'ra' | 'alumni';
   title: string;
   avatar?: string;
   bio?: string;
