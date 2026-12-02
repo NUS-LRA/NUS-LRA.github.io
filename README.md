@@ -54,6 +54,6 @@ required; `avatar`, `email`, `website`, `github` (username), `bio`, and
 
 ## Deployment (GitHub Pages)
 
-Push to the `main` branch. GitHub Actions
-([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) builds the
-site and publishes it to https://nus-lra.github.io/.
+Deployment is already set up. You only need to push to the `main` branch, and
+the site at https://nus-lra.github.io/ updates automatically within a few
+minutes.
