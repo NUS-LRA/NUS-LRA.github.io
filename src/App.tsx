@@ -61,6 +61,7 @@ const AVATAR_PALETTE = [
 const ROLE_SECTIONS: { id: Member['role']; label: string }[] = [
   { id: 'faculty', label: 'Faculty' },
   { id: 'phd', label: 'PhD Students' },
+  { id: 'postdoc', label: 'Postdoctoral Fellows' },
   { id: 'ra', label: 'Research Assistants' },
   { id: 'alumni', label: 'Alumni' }
 ];
