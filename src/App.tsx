@@ -118,7 +118,6 @@ function MemberCard({ member }: { member: Member }) {
         <p className="text-sm text-slate-500 mt-4 leading-relaxed">{member.bio}</p>
       )}
 
-      {/* Focus areas hidden for now
       {member.researchInterests && member.researchInterests.length > 0 && (
         <div className="mt-4">
           <div className="flex flex-wrap gap-1.5">
@@ -130,7 +129,6 @@ function MemberCard({ member }: { member: Member }) {
           </div>
         </div>
       )}
-      */}
 
       {(member.email || member.website || member.github) && (
         <div className="mt-3 pt-2 sm:mt-5 sm:pt-4 border-t border-slate-100 flex flex-wrap items-center gap-1 sm:gap-2">
