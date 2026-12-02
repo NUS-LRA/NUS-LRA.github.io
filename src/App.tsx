@@ -122,7 +122,7 @@ function MemberCard({ member }: { member: Member }) {
         <div className="mt-4">
           <div className="flex flex-wrap gap-1.5">
             {member.researchInterests.map((interest, idx) => (
-              <span key={idx} className="bg-white border border-slate-200 text-slate-600 font-mono text-[10px] px-2 py-0.5 rounded">
+              <span key={idx} className="bg-white border border-slate-200 text-slate-600 font-mono text-[11px] px-2 py-0.5 rounded">
                 {interest}
               </span>
             ))}
