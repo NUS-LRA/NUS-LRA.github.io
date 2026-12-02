@@ -215,7 +215,7 @@ export default function App() {
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const [activeTab, setActiveTab] = useState<(typeof NAV_LINKS)[number]['id']>('home');
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [teamRoleFilter, setTeamRoleFilter] = useState<'all' | 'faculty' | 'phd' | 'ra' | 'alumni'>('all');
+  const [teamRoleFilter, setTeamRoleFilter] = useState<'all' | 'faculty' | 'phd' | 'postdoc' | 'ra' | 'alumni'>('all');
   const [isScrolled, setIsScrolled] = useState(false);
   const [computingLogoFailed, setComputingLogoFailed] = useState(false);
 
