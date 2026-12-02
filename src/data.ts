@@ -21,6 +21,7 @@ export const MEMBERS: Member[] = [
     name: "LEE Wee Sun",
     role: "faculty",
     title: "Professor · Principal Investigator",
+    avatar: "https://www.comp.nus.edu.sg/~leews/leews.jpg",
     email: "dcsleews@nus.edu.sg",
     website: "https://www.comp.nus.edu.sg/cs/people/leews/",
     researchInterests: ["Machine Learning", "Planning Under Uncertainty"]
