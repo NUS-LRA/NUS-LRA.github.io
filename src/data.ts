@@ -60,7 +60,10 @@ export const MEMBERS: Member[] = [
     name: "Ma Jianfei",
     role: "phd",
     title: "PhD Student",
-    email: "feeneymagi@gmail.com"
+    avatar: "https://magifeeney.github.io/photos/forestview-square.png",
+    email: "feeneymagi@gmail.com",
+    website: "https://magifeeney.github.io",
+    github: "MagiFeeney",
   },
   {
     id: "meng-ziqiao",
