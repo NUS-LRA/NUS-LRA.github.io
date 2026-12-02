@@ -4,7 +4,7 @@ Website for the Learning and Reasoning Agent Group (LRA) at the Department of
 Computer Science, School of Computing, National University of Singapore.
 
 It is a static single-page site built with **React**, **Vite**, and
-**Tailwind CSS**, with sections for Home, Research, and People.
+**Tailwind CSS**.
 
 ## Development
 
@@ -45,24 +45,15 @@ screens instead of two. Card titles and abstracts are
 shortened on display after 80 and 240 characters, respectively. Keep videos
 short and compressed because they play muted on the page.
 
-## Edit group details
+## Add or update your member profile
 
-[`src/data.ts`](src/data.ts) contains:
-
-- `LAB_INFO` — group name, affiliation, and contact details
-- `MEMBERS` — current members and alumni
-
-The logo and icons are in [`public/`](public) (`logo.webp`, `favicon.png`,
-`apple-touch-icon.png`).
+Edit your entry in `MEMBERS` in [`src/data.ts`](src/data.ts), or copy an
+existing one to add yourself. Only `id`, `name`, `role`, and `title` are
+required; `avatar`, `email`, `website`, `github` (username), `bio`, and
+`researchInterests` are optional.
 
 ## Deployment (GitHub Pages)
 
-Deployment is automated with GitHub Actions
-([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)):
-
-1. In the repository, go to **Settings → Pages** and set the source to
-   **GitHub Actions**.
-2. Push to the `main` branch. The workflow builds the site and publishes it.
-
-The Vite `base` is `/` because the site is served from the organization root
-(https://nus-lra.github.io/).
+Push to the `main` branch. GitHub Actions
+([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)) builds the
+site and publishes it to https://nus-lra.github.io/.
