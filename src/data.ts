@@ -32,8 +32,9 @@ export const MEMBERS: Member[] = [
     role: "phd",
     title: "PhD Student",
     email: "guoji.fu@u.nus.edu",
+    website: "https://scholar.google.com/citations?hl=zh-CN&user=a8CLpC0AAAAJ&view_op=list_works&sortby=pubdate",
     bio: "My research aims to understand the fundamental principles of learning, generation, and adaptation in modern AI models, and to translate these insights into principled and effective learning algorithms.",
-    researchInterests: ["Machine Learning Theory", "Generative Modeling and Sampling", "In-Context Learning"]
+    researchInterests: ["Machine Learning", "Generative Modeling and Sampling", "In-Context Learning"]
   },
   {
     id: "kang-liwei",
