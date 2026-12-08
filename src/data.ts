@@ -103,6 +103,7 @@ export const MEMBERS: Member[] = [
     title: "PhD Student",
     avatar: "https://ngocquan.com/images/profile.jpg",
     email: "quanpham@u.nus.edu",
+    website: "https://quanphamnus.github.io",
     github: "quanphamnus",
     bio: "I study Self-Evolving Agents and Reinforcement Learning.",
     researchInterests: ["Self-Evolving Agents", "Large Language Models", "Reinforcement Learning"]
