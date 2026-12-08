@@ -73,8 +73,12 @@ export const MEMBERS: Member[] = [
   {
     id: "meng-ziqiao",
     name: "Meng Ziqiao",
-    role: "phd",
-    title: "PhD Student"
+    role: "postdoc",
+    title: "Postdoctoral Research Fellow",
+    email: "zq-meng@nus.edu.sg",
+    website: "https://scholar.google.com/citations?user=NY3OA7sAAAAJ&hl=en",
+    bio: "I mainly study generative models and geometric deep learning for materials, chemistry, and 3D.",
+    researchInterests: ["Generative Models", "Geometric Deep Learning", "AI for Materials and Chemistry"]
   },
   {
     id: "nguyen-hien-tuan-duy",
