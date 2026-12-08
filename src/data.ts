@@ -31,7 +31,8 @@ export const MEMBERS: Member[] = [
     name: "Fu Guoji",
     role: "phd",
     title: "PhD Student",
-    email: "guoji.fu@u.nus.edu"
+    email: "guoji.fu@u.nus.edu",
+    researchInterests: ["Machine Learning", "Deep Learning Theory", "Generative Modeling and Sampling"]
   },
   {
     id: "kang-liwei",
