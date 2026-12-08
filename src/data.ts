@@ -97,6 +97,17 @@ export const MEMBERS: Member[] = [
     email: "e0764286@u.nus.edu"
   },
   {
+    id: "quanpham",
+    name: "Quan Pham",
+    role: "phd",
+    title: "PhD Student",
+    avatar: "https://ngocquan.com/images/profile.jpg",
+    email: "quanpham@u.nus.edu",
+    github: "quanphamnus",
+    bio: "I study Self-Evolving Agents and Reinforcement Learning.",
+    researchInterests: ["Self-Evolving Agents", "Large Language Models", "Reinforcement Learning"]
+  },
+  {
     id: "dixant-mittal",
     name: "Dixant Mittal",
     role: "alumni",
