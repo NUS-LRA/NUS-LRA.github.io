@@ -58,6 +58,7 @@ export const MEMBERS: Member[] = [
     role: "postdoc",
     email: "weiliu87@nus.edu.sg",
     title: "Postdoctoral Research Fellow",
+    bio: "I study the reliability of AI models",
     avatar: "https://github.com/WeiLiu876/WeiLiu876.github.io/blob/main/images/dengjizhao2.png",
     website: "https://weiliu876.github.io/",
     researchInterests: ["LLMs", "Reliability"]
