@@ -55,8 +55,10 @@ export const MEMBERS: Member[] = [
   {
     id: "liu-wei",
     name: "Liu Wei",
-    role: "phd",
-    title: "Research Fellow"
+    role: "postdoc",
+    email: "weiliu87@nus.edu.sg",
+    title: "Postdoctoral Research Fellow",
+    researchInterests: ["LLMs", "Reliability"]
   },
   {
     id: "ma-jianfei",
