@@ -90,7 +90,12 @@ export const MEMBERS: Member[] = [
     name: "Nguyen Hien Tuan Duy",
     role: "phd",
     title: "PhD Student",
-    email: "duynht@u.nus.edu"
+    email: "duynht@u.nus.edu",
+    avatar: "https://duynht.github.io/images/portrait.jpg",
+    website: "https://duynht.github.io",
+    github: "duynht",
+    bio: "",
+    researchInterests: ["Uncertainty", "Calibration", "Multi-agent Systems", "AI Safety and Alignment"]
   },
   {
     id: "qi-penghui",
