@@ -24,6 +24,7 @@ export const MEMBERS: Member[] = [
     avatar: "https://www.comp.nus.edu.sg/~leews/leews.jpg",
     email: "dcsleews@nus.edu.sg",
     website: "https://www.comp.nus.edu.sg/cs/people/leews/",
+    googleScholar: "https://scholar.google.com.sg/citations?hl=en&user=8PCrLgwAAAAJ",
     researchInterests: ["Machine Learning", "Planning Under Uncertainty"]
   },
   {
@@ -32,7 +33,7 @@ export const MEMBERS: Member[] = [
     role: "phd",
     title: "PhD Student",
     email: "guoji.fu@u.nus.edu",
-    website: "https://scholar.google.com/citations?hl=zh-CN&user=a8CLpC0AAAAJ&view_op=list_works&sortby=pubdate",
+    googleScholar: "https://scholar.google.com/citations?hl=zh-CN&user=a8CLpC0AAAAJ&view_op=list_works&sortby=pubdate",
     bio: "My research aims to understand the fundamental principles of learning, generation, and adaptation in modern AI models, and to translate these insights into principled and effective learning algorithms.",
     researchInterests: ["Machine Learning", "Generative Modeling and Sampling", "In-Context Learning"]
   },
@@ -81,7 +82,7 @@ export const MEMBERS: Member[] = [
     role: "postdoc",
     title: "Postdoctoral Research Fellow",
     email: "zq-meng@nus.edu.sg",
-    website: "https://scholar.google.com/citations?user=NY3OA7sAAAAJ&hl=en",
+    googleScholar: "https://scholar.google.com/citations?user=NY3OA7sAAAAJ&hl=en",
     bio: "I mainly study generative models and geometric deep learning for materials, chemistry, and 3D.",
     researchInterests: ["Generative Models", "Geometric Deep Learning", "AI for Materials and Chemistry"]
   },

@@ -49,8 +49,8 @@ short and compressed because they play muted on the page.
 
 Edit your entry in `MEMBERS` in [`src/data.ts`](src/data.ts), or copy an
 existing one to add yourself. Only `id`, `name`, `role`, and `title` are
-required; `avatar`, `email`, `website`, `github` (username), `bio`, and
-`researchInterests` are optional.
+required; `avatar`, `email`, `website`, `googleScholar` (full profile URL), `github`
+(username), `bio`, and `researchInterests` are optional.
 
 ## Deployment (GitHub Pages)
 
