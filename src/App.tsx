@@ -23,6 +23,7 @@ import type { ContactInquiry } from './types.ts';
 const LOGO_URL = `${import.meta.env.BASE_URL}logo.webp`;
 const NUS_COMPUTING_LOGO_URL = `${import.meta.env.BASE_URL}branding/nus-computing-logo.png`;
 const GITHUB_LOGO_URL = `${import.meta.env.BASE_URL}research/logos/github.svg`;
+const GOOGLE_SCHOLAR_LOGO_URL = `${import.meta.env.BASE_URL}research/logos/google-scholar.svg`;
 const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'research', label: 'Research', href: '#research' },
@@ -166,7 +167,7 @@ function MemberCard({ member }: { member: Member }) {
               aria-label={`${member.name} on Google Scholar`}
               title={`${member.name} on Google Scholar`}
             >
-              <GraduationCap className="h-4 w-4" />
+              <img src={GOOGLE_SCHOLAR_LOGO_URL} alt="" className="h-4 w-4" />
             </a>
           )}
           {member.github && (
