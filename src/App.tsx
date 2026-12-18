@@ -133,7 +133,7 @@ function MemberCard({ member }: { member: Member }) {
         </div>
       )}
 
-      {(member.email || member.website || member.github) && (
+      {(member.email || member.website || member.googleScholar || member.github) && (
 	<div className="mt-3 pt-1 sm:mt-5 sm:pt-2 border-t border-slate-100 flex flex-wrap items-center gap-1 sm:gap-2">
           {member.email && (
             <a
@@ -155,6 +155,18 @@ function MemberCard({ member }: { member: Member }) {
               title={`${member.name}'s homepage`}
             >
               <Globe className="h-4 w-4" />
+            </a>
+          )}
+          {member.googleScholar && (
+            <a
+              href={member.googleScholar}
+              target="_blank"
+              rel="noreferrer"
+              className={contactLinkClass}
+              aria-label={`${member.name} on Google Scholar`}
+              title={`${member.name} on Google Scholar`}
+            >
+              <GraduationCap className="h-4 w-4" />
             </a>
           )}
           {member.github && (
