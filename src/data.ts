@@ -87,14 +87,14 @@ export const MEMBERS: Member[] = [
   },
   {
     id: "nguyen-hien-tuan-duy",
-    name: "Nguyen Hien Tuan Duy",
+    name: "T. Duy Nguyen-Hien",
     role: "phd",
     title: "PhD Student",
     email: "duynht@u.nus.edu",
     avatar: "https://duynht.github.io/images/portrait.jpg",
     website: "https://duynht.github.io",
     github: "duynht",
-    bio: "",
+    bio: "Duy studies uncertainty and calibration towards building safe and reliable cooperative AI that can integrate into human societies.",
     researchInterests: ["Uncertainty", "Calibration", "Multi-agent Systems", "AI Safety and Alignment"]
   },
   {
