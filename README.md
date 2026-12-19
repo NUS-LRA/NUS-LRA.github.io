@@ -40,8 +40,7 @@ and Hugging Face logos automatically. For another service, you can set
 Run `npm run dev` to preview your card in **Highlighted Research**, then run
 `npm run build` before committing. The site discovers each `project.ts`
 automatically and lists projects newest first, showing the month and year
-of each `date`. With more than 9 projects the grid uses three columns on wide
-screens instead of two. Card titles and abstracts are
+of each `date`, in three columns on wide screens. Card titles and abstracts are
 shortened on display after 80 and 240 characters, respectively. Keep videos
 short and compressed because they play muted on the page.
 

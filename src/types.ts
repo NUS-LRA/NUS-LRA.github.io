@@ -35,3 +35,11 @@ export interface ContactInquiry {
   subject: string;
   message: string;
 }
+
+export interface NewsItem {
+  date: `${number}-${number}-${number}`;
+  title: string;
+  summary?: string;
+  // Folder names under src/research/. Each paper is shown with its title, figure, and links.
+  research?: string[];
+}

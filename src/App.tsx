@@ -8,10 +8,12 @@ import {
   BookOpen,
   Users,
   Menu,
+  Megaphone,
   X
 } from 'lucide-react';
 import { LAB_INFO, MEMBERS } from './data.ts';
 import { RESEARCH } from './research/index.ts';
+import { NEWS } from './news.ts';
 import { Member, Research } from './types.ts';
 
 /* Contact section is temporarily hidden.
@@ -25,6 +27,7 @@ const NUS_COMPUTING_LOGO_URL = `${import.meta.env.BASE_URL}branding/nus-computin
 const GITHUB_LOGO_URL = `${import.meta.env.BASE_URL}research/logos/github.svg`;
 const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
+  { id: 'news', label: 'News', href: '#news' },
   { id: 'research', label: 'Research', href: '#research' },
   { id: 'people', label: 'People', href: '#people' },
   // { id: 'contact', label: 'Contact', href: '#contact' }
@@ -36,8 +39,14 @@ const RESEARCH_LINK_LOGOS = new Map([
   ['github.com', 'research/logos/github.svg'],
   ['huggingface.co', 'research/logos/hugging-face.svg']
 ]);
-// More than this many projects switches the grid to three columns on wide screens.
-const RESEARCH_TWO_COLUMN_MAX = 9;
+const NEWS_DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC'
+});
+const SORTED_NEWS = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
+const RESEARCH_BY_ID = new Map(RESEARCH.map((item) => [item.id, item]));
 const RESEARCH_DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   year: 'numeric',
@@ -216,7 +225,7 @@ function ResearchMedia({ media, title }: { media: NonNullable<Research['media']>
       alt={title}
       loading="lazy"
       decoding="async"
-      className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-105"
+      className="object-contain w-full h-full p-2 bg-white transition-transform duration-700 group-hover:scale-105"
     />
   );
 }
@@ -224,6 +233,31 @@ function ResearchMedia({ media, title }: { media: NonNullable<Research['media']>
 function getResearchLinkLogo(url: string) {
   if (!URL.canParse(url)) return undefined;
   return RESEARCH_LINK_LOGOS.get(new URL(url).hostname.replace(/^www\./, ''));
+}
+
+function ResearchLinks({ links, title, className = '' }: { links: NonNullable<Research['links']>; title: string; className?: string }) {
+  return (
+    <ul aria-label="Research resources" className={`flex flex-wrap gap-2 ${className}`}>
+      {links.map(({ label, url, logo = getResearchLinkLogo(url) }) => (
+        <li key={url} className="min-w-0 max-w-full">
+          <a
+            href={url}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${label} for ${title}`}
+            className="inline-flex min-h-11 sm:min-h-8 max-w-full items-center gap-1.5 rounded-md border border-slate-200 px-3 sm:px-2.5 py-1 text-sm font-semibold text-brand-700 transition-colors hover:border-brand-700 hover:text-brand-900"
+          >
+            {logo ? (
+              <img src={resolveMedia(logo)} alt="" className="size-4 shrink-0 object-contain" />
+            ) : (
+              <Globe aria-hidden="true" className="size-4 shrink-0" />
+            )}
+            <span className="min-w-0 break-words">{label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
 export default function App() {
@@ -481,6 +515,75 @@ export default function App() {
       </section>
       </div>
 
+      {/* NEWS */}
+      <section id="news" className="py-12 sm:py-20 bg-white border-t border-slate-200/60">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-2xl mb-7 sm:mb-10">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-slate-500 font-bold block">
+              News
+            </span>
+            <h2 className="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-brand-950 mt-2">
+              Latest News
+            </h2>
+          </div>
+
+          <ol className="space-y-6 sm:space-y-8">
+            {SORTED_NEWS.map((item) => (
+              <li
+                key={`${item.date}-${item.title}`}
+                className="grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-8 border-l-2 border-brand-200 pl-4 sm:pl-6 md:border-l-0 md:pl-0"
+              >
+                <time
+                  dateTime={item.date}
+                  className="md:col-span-2 font-mono text-xs sm:text-sm font-semibold text-brand-700 md:pt-1"
+                >
+                  {NEWS_DATE_FORMAT.format(new Date(item.date))}
+                </time>
+                <article className="md:col-span-10 md:border-l-2 md:border-brand-200 md:pl-8">
+                  <h3 className="flex items-start gap-2 font-serif text-xl font-bold text-brand-950 leading-snug">
+                    <Megaphone aria-hidden="true" className="mt-1 size-4.5 shrink-0 text-accent-500" />
+                    {item.title}
+                  </h3>
+                  {item.summary && (
+                    <p className="text-slate-600 mt-2 leading-relaxed text-base sm:text-sm">{item.summary}</p>
+                  )}
+                  {!!item.research?.length && (
+                    <ul className="mt-5 space-y-3">
+                      {item.research.map((id) => RESEARCH_BY_ID.get(id)).filter((paper) => paper !== undefined).map((paper) => (
+                        <li
+                          key={paper.id}
+                          className="grid grid-cols-1 sm:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)] gap-3 sm:gap-5 rounded-xl border border-slate-200 bg-white p-3 sm:p-4 transition-colors hover:border-brand-300"
+                        >
+                          {paper.media ? (
+                            <div className="aspect-video overflow-hidden rounded-lg border border-slate-100 bg-white">
+                              <ResearchMedia media={paper.media} title={paper.title} />
+                            </div>
+                          ) : (
+                            <div className="hidden sm:block" aria-hidden="true" />
+                          )}
+                          <div className="min-w-0 flex flex-col justify-center">
+                            {paper.venue && (
+                              <span className="text-xs font-semibold text-brand-700">{paper.venue}</span>
+                            )}
+                            <h4 className="font-serif text-base sm:text-lg font-bold text-brand-950 leading-snug break-words mt-0.5">
+                              {paper.title}
+                            </h4>
+                            <p title={paper.abstract} className="text-sm text-slate-600 mt-1.5 leading-relaxed line-clamp-2">
+                              {paper.abstract}
+                            </p>
+                            {!!paper.links?.length && <ResearchLinks links={paper.links} title={paper.title} className="mt-3" />}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </article>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
       {/* RESEARCH */}
       <section id="research" className="py-12 sm:py-20 bg-slate-50/70 border-y border-slate-200/60">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -496,9 +599,7 @@ export default function App() {
             </p>
           </div>
 
-          <div className={`grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 ${
-            RESEARCH.length > RESEARCH_TWO_COLUMN_MAX ? 'lg:grid-cols-3' : ''
-          }`}>
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
             {RESEARCH.map((item) => (
               <article
                 key={item.id}
@@ -537,28 +638,7 @@ export default function App() {
                       ))}
                     </div>
                   )}
-                  {item.links && item.links.length > 0 && (
-                    <ul aria-label="Research resources" className="mt-5 flex flex-wrap gap-2">
-                      {item.links.map(({ label, url, logo = getResearchLinkLogo(url) }) => (
-                        <li key={url} className="min-w-0 max-w-full">
-                          <a
-                            href={url}
-                            target="_blank"
-                            rel="noreferrer"
-                            aria-label={`${label} for ${item.title}`}
-                            className="inline-flex min-h-11 sm:min-h-8 max-w-full items-center gap-1.5 rounded-md border border-slate-200 px-3 sm:px-2.5 py-1 text-sm font-semibold text-brand-700 transition-colors hover:border-brand-700 hover:text-brand-900"
-                          >
-                            {logo ? (
-                              <img src={resolveMedia(logo)} alt="" className="size-4 shrink-0 object-contain" />
-                            ) : (
-                              <Globe aria-hidden="true" className="size-4 shrink-0" />
-                            )}
-                            <span className="min-w-0 break-words">{label}</span>
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
+                  {!!item.links?.length && <ResearchLinks links={item.links} title={item.title} className="mt-5" />}
                 </div>
               </article>
             ))}
