@@ -42,7 +42,9 @@ export const MEMBERS: Member[] = [
     name: "Kang Liwei",
     role: "phd",
     title: "PhD Student",
-    email: "liwei.kang@u.nus.edu"
+    avatar: "people/kang-liwei.jpg",
+    email: "liwei.kang@u.nus.edu",
+    bio: "Liwei works on understanding and improving reasoning in large language models."
   },
   {
     id: "liu-tiedong",
