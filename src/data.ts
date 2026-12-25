@@ -130,36 +130,42 @@ export const MEMBERS: Member[] = [
     id: "dixant-mittal",
     name: "Dixant Mittal",
     role: "alumni",
-    title: "Alumni"
+    title: "Alumni",
+    website: "https://www.dixantmittal.com/"
   },
   {
     id: "dong-yanfei",
     name: "Dong Yanfei",
     role: "alumni",
-    title: "Alumni"
+    title: "Alumni".
+    website: "https://www.linkedin.com/in/yanfei-d-47431a89/"
   },
   {
     id: "goh-yong-liang",
     name: "Goh Yong Liang",
     role: "alumni",
-    title: "Alumni"
+    title: "Alumni",
+    website:"https://www.linkedin.com/in/goh-yong-liang-9715bb106/"
   },
   {
     id: "liu-zichen",
     name: "Liu Zichen",
     role: "alumni",
-    title: "Alumni"
+    title: "Alumni",
+    website: "https://lkevinzc.github.io/"
   },
   {
     id: "mohammed-haroon-dupty",
     name: "Mohammed Haroon Dupty",
     role: "alumni",
-    title: "Alumni"
+    title: "Alumni",
+    website: "https://dmharoon.github.io/"
   },
   {
     id: "zhao-zirui",
     name: "Zhao Zirui",
     role: "alumni",
-    title: "Alumni"
+    title: "Alumni",
+    website: "https://1989ryan.github.io/"
   }
 ];
