@@ -137,7 +137,7 @@ export const MEMBERS: Member[] = [
     id: "dong-yanfei",
     name: "Dong Yanfei",
     role: "alumni",
-    title: "Alumni".
+    title: "Alumni",
     website: "https://www.linkedin.com/in/yanfei-d-47431a89/"
   },
   {
