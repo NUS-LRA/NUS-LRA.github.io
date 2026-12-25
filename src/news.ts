@@ -15,7 +15,7 @@ export const NEWS: NewsItem[] = [
       "manifold-diffusion-rates",
       "parity-icot"
     ]
-  }
+  },
   {
     date: "2026-12-02",
     title: "3 papers accepted at AAAI 2027",
