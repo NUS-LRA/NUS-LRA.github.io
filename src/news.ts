@@ -5,7 +5,7 @@ export const NEWS: NewsItem[] = [
   {
     date: "2026-12-19",
     title: "7 papers accepted at ICLR 2027",
-    summary: "Seven papers from our group have been accepted to the International Conference on Learning Representations (ICLR 2027). Congratulations to all the authors!",
+    summary: "Seven papers from our group have been accepted to the International Conference on Learning Representations (ICLR 2027). Congratulations to Duy, Guoji, Penghui, Tiedong, Zhi!",
     research: [
       "agentic-esopt",
       "revoir",
@@ -16,8 +16,6 @@ export const NEWS: NewsItem[] = [
       "parity-icot"
     ]
   }
-];
-export const NEWS: NewsItem[] = [
   {
     date: "2026-12-02",
     title: "3 papers accepted at AAAI 2027",
