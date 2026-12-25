@@ -17,3 +17,10 @@ export const NEWS: NewsItem[] = [
     ]
   }
 ];
+export const NEWS: NewsItem[] = [
+  {
+    date: "2026-12-02",
+    title: "3 papers accepted at AAAI 2027",
+    summary: "Three papers from our group have been accepted to the AAAI 2027. Congratulations to Duy, Liwei, and Zhi!"
+  }
+];
